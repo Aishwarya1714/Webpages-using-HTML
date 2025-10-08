@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Queries</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+        #output {
+            font-size: 20px;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        @media (max-width: 600px) {
+            body {
+                background-color: lightblue;
+            }
+            #screenInfo::after {
+                content: "Screen size: Small (Phone)";
+            }
+        }
+        @media (min-width: 601px) and (max-width: 1024px) {
+            body {
+                background-color: lightgreen;
+            }
+            #screenInfo::after {
+                content: "Screen size: Medium (Tablet)";
+            }
+          }
+        @media (min-width: 1025px) {
+            body {
+                background-color: lightyellow;
+            }
+            #screenInfo::after {
+                content: "Screen size: Large (Desktop)";
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to this page</h1>
+    <p id="screenInfo"></p>
+    <input type="text" id="userInput" placeholder="Enter something">
+    <button onclick="printValue()">Print Value</button>
+    <p id="output"></p>
+    <script>
+        function printValue() {
+            let value = document.getElementById("userInput").value;
+            if (value.trim() === "") {
+                document.getElementById("output").innerHTML = "Please enter a value!";
+            } else {
+                document.getElementById("output").innerHTML = "You entered: " + value;
+            }
+        }
+        function updateScreenSize() {
+            document.getElementById("screenInfo").innerHTML =
+                "Current Width: " + window.innerWidth + "px ";
+        }
+       window.addEventListener("resize", updateScreenSize);
+        window.addEventListener("load", updateScreenSize);
+    </script>
+</body>
+</html>
